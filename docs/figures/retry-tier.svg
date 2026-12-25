@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">retransmission-infra: deploying retry-endpoint nodes</title>
+  <desc id="d">An operator edits an inventory and runs the playbook. retransmission-infra builds and configures retry-endpoint on each retry node, with a perimeter firewall, and can set up Redis or Aerospike cache hosts. A listener that finds a gap sends a NACK to a retry node, which sends the missing frames to the multicast fabric again.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa3b5"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b93f5"/>
+    </marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .wb { font-size: 12px; font-weight: 500; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="400" fill="#000000"/>
+
+  <!-- listeners -->
+  <rect class="box" x="24" y="53" width="170" height="86" rx="12"/>
+  <text class="h" x="40" y="83">Listeners</text>
+  <text class="s" x="40" y="103">find a gap in the</text>
+  <text class="s" x="40" y="120">frame sequence</text>
+
+  <path class="line" d="M194 96H286" marker-end="url(#a)"/>
+  <text class="lab" x="222" y="84">NACK</text>
+
+  <!-- retry nodes -->
+  <rect class="node" x="290" y="40" width="240" height="112" rx="14"/>
+  <text class="h" x="306" y="66">Retry nodes</text>
+  <text class="s" x="306" y="90">run retry-endpoint: keep recent</text>
+  <text class="s" x="306" y="107">frames in a cache, send the</text>
+  <text class="s" x="306" y="124">missing ones again</text>
+
+  <path class="plane" d="M530 96H766" marker-end="url(#b)"/>
+  <text class="lab" x="566" y="84">missing frames, by multicast</text>
+
+  <!-- fabric -->
+  <rect class="box" x="770" y="53" width="170" height="86" rx="12"/>
+  <text class="h" x="786" y="83">Multicast fabric</text>
+  <text class="s" x="786" y="103">listeners receive on</text>
+  <text class="s" x="786" y="120">their usual path</text>
+
+  <!-- operator -->
+  <rect class="box" x="24" y="261" width="170" height="86" rx="12"/>
+  <text class="h" x="40" y="291">Operator</text>
+  <text class="s" x="40" y="311">edits the inventory,</text>
+  <text class="s" x="40" y="328">runs the playbook</text>
+
+  <path class="line" d="M194 304H286" marker-end="url(#a)"/>
+
+  <!-- this repository -->
+  <rect class="key" x="290" y="254" width="240" height="100" rx="12"/>
+  <text class="w" x="306" y="286">retransmission-infra</text>
+  <text class="wb" x="306" y="309">Ansible roles and playbooks,</text>
+  <text class="wb" x="306" y="326">Terraform modules</text>
+
+  <path class="line" d="M410 254V156" marker-end="url(#a)"/>
+  <text class="lab" x="424" y="198">deploys to Ubuntu 24.04,</text>
+  <text class="lab" x="424" y="214">Debian 13 or FreeBSD 14</text>
+
+  <path class="line" d="M530 304H626" marker-end="url(#a)"/>
+
+  <!-- what a node gets -->
+  <rect class="box" x="630" y="248" width="310" height="112" rx="12"/>
+  <text class="h" x="646" y="274">What it sets up</text>
+  <text class="s" x="646" y="298">retry-endpoint, built and run as a service,</text>
+  <text class="s" x="646" y="315">a UDP-only perimeter firewall, host tuning,</text>
+  <text class="s" x="646" y="332">Redis or Aerospike cache hosts if chosen</text>
+</svg>

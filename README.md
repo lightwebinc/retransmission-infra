@@ -9,6 +9,8 @@ Ansible and Terraform automation for deploying
 [`retry-endpoint`](https://github.com/lightwebinc/retry-endpoint)
 nodes, the NACK-based retransmission cache in the BSV multicast pipeline.
 
+![An operator runs retransmission-infra to deploy retry-endpoint nodes that answer listener NACKs by sending the missing frames to the multicast fabric again](docs/figures/retry-tier.svg)
+
 ```text
 shard-listener ──NACK──▶  retry-endpoint  ──retransmit──▶  FF05::B:<shard>:9001
                                   (this repo deploys)

@@ -58,8 +58,9 @@ shard_bits: 2
 mc_scope: "site"              # link | site | org | global (link: no route on FreeBSD, which reserves ff02::/16; sending relies on IPV6_MULTICAST_IF)
 mc_group_id: "0x000B"              # IANA group-id (default 0x000B = IANA Bitcoin)
 
-# Addressing model. ssm (FF3x, RFC 4607) is the fabric's first-class mode and
-# the default here and in the Helm charts; asm (FF0x) is the lab fallback. Under ssm, bind_source is required
+# Addressing model. ssm (source-specific joins, RFC 4607) is the fabric's first-class mode and
+# the default here and in the Helm charts; asm is the lab fallback. The groups are FF0X::B:idx in
+# both modes from retry-endpoint v1.22.0 (older releases put ssm groups on FF3X::B). Under ssm, bind_source is required
 # (a routable per-node source for RPF) and ssm_publishers_static lists the
 # publishers whose (S,G) trees this endpoint joins to cache frames.
 source_mode: "ssm"            # ssm (default) | asm (lab fallback); ssm needs bind_source

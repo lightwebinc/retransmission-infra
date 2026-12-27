@@ -90,6 +90,7 @@ by multicast, amplifying repair storms).
 | `mc_iface` | `eth0` | **Must be set per-host** (group_vars precedence); the NIC the binary binds (`MC_IFACE`) and the firewall's fabric iface |
 | `listen_port` | `9001` | Multicast frame receive (matches proxy/listener egress) |
 | `nack_port` | `9300` | NACK receive (listeners dial this) |
+| `egress_hoplimit` | `1` | IPv6 multicast hop limit of beacons and multicast retransmits; raise to cross routers |
 | `egress_iface` | `eth0` | Retransmission egress interface |
 | `egress_port` | `9001` | Retransmission multicast (matches listener ingress) |
 | `egress_multicast_loop` | `false` | IPV6_MULTICAST_LOOP on retransmits (collapsed/mesh node only) |
@@ -169,6 +170,7 @@ working.
 | `beacon_tier` | `0` | 0 = closest to source |
 | `beacon_preference` | `128` | Weighting within tier; higher = more preferred |
 | `beacon_interval` | `60s` | Beacon multicast interval |
+| `beacon_port` | `9300` | Destination UDP port of ADVERT beacons; must equal the listeners' beacon port |
 | `beacon_scope` | `site` | site \| org \| global \| both \| all |
 | `beacon_flags_unicast` | `false` | Advertise unicast retransmit capability |
 | `beacon_flags_multicast` | `true` | Advertise multicast retransmit capability |
